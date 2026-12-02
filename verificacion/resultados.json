@@ -1,0 +1,282 @@
+{
+ "fecha": "2026-12-02",
+ "pipeline": {
+  "fecha": "2026-12-02T18:54:33Z",
+  "herramientas": {
+   "syft": "1.57.2",
+   "grype": "0.122.1",
+   "cosign": "v3.1.6"
+  },
+  "producto": "Termostato Coral (demo)",
+  "releases": [
+   {
+    "version": "1.0.0",
+    "fecha": "2026-10-05T10:00:00Z",
+    "nota": "versión base",
+    "componentes": 113,
+    "ecosistemas": [
+     "npm",
+     "pypi"
+    ],
+    "pyyaml": [
+     "6.0.2"
+    ],
+    "firmas_verificadas": {
+     "sbom.cdx.json": true,
+     "sbom.spdx.json": true
+    },
+    "sbom_alterado_verifica": false,
+    "vex": {
+     "under_investigation": 9
+    },
+    "escaneo": {
+     "total": 9,
+     "por_gravedad": {
+      "High": 3,
+      "Medium": 4,
+      "Low": 2
+     },
+     "db": {
+      "built": "2026-12-02T06:27:14Z",
+      "schemaVersion": "v6.1.10"
+     }
+    }
+   },
+   {
+    "version": "1.1.0",
+    "fecha": "2026-11-10T10:00:00Z",
+    "nota": "vulnerabilidad sembrada: PyYAML fijado por error a 5.3.1",
+    "componentes": 113,
+    "ecosistemas": [
+     "npm",
+     "pypi"
+    ],
+    "pyyaml": [
+     "5.3.1"
+    ],
+    "firmas_verificadas": {
+     "sbom.cdx.json": true,
+     "sbom.spdx.json": true
+    },
+    "sbom_alterado_verifica": false,
+    "vex": {
+     "affected": 1,
+     "under_investigation": 9
+    },
+    "escaneo": {
+     "total": 10,
+     "por_gravedad": {
+      "Critical": 1,
+      "High": 3,
+      "Medium": 4,
+      "Low": 2
+     },
+     "db": {
+      "built": "2026-12-02T06:27:14Z",
+      "schemaVersion": "v6.1.10"
+     }
+    }
+   },
+   {
+    "version": "1.2.0",
+    "fecha": "2026-11-20T10:00:00Z",
+    "nota": "corrección: PyYAML vuelve a 6.0.2",
+    "componentes": 113,
+    "ecosistemas": [
+     "npm",
+     "pypi"
+    ],
+    "pyyaml": [
+     "6.0.2"
+    ],
+    "firmas_verificadas": {
+     "sbom.cdx.json": true,
+     "sbom.spdx.json": true
+    },
+    "sbom_alterado_verifica": false,
+    "vex": {
+     "fixed": 1,
+     "under_investigation": 9
+    },
+    "escaneo": {
+     "total": 9,
+     "por_gravedad": {
+      "High": 3,
+      "Medium": 4,
+      "Low": 2
+     },
+     "db": {
+      "built": "2026-12-02T06:27:14Z",
+      "schemaVersion": "v6.1.10"
+     }
+    }
+   }
+  ],
+  "sembrada": {
+   "principal": {
+    "id": "GHSA-8q59-q68h-6hv4",
+    "alias": [
+     "CVE-2020-14343"
+    ],
+    "gravedad": "Critical",
+    "paquete": "pyyaml",
+    "version": "5.3.1",
+    "corregida_en": [
+     "5.4"
+    ],
+    "afecta_a": [
+     "1.1.0"
+    ],
+    "estado": "corregida",
+    "corregida_en_producto": "1.2.0"
+   },
+   "todas": [
+    "GHSA-8q59-q68h-6hv4"
+   ]
+  },
+  "kev": {
+   "consultado": true,
+   "version_catalogo": "2026.11.30",
+   "fecha_catalogo": "2026-11-30T19:44:39.2733Z",
+   "total_catalogo": 1810,
+   "cves_consultados": [
+    "CVE-2020-14343"
+   ],
+   "en_kev": []
+  },
+  "simulacro": {
+   "plazos": {
+    "tipo": "vulnerabilidad",
+    "conocimiento": "2026-11-12T09:00Z",
+    "alerta_temprana": "2026-11-13T09:00Z",
+    "notificacion": "2026-11-15T09:00Z",
+    "informe_final": "2026-12-04T10:00Z",
+    "base_final": "correccion+14d",
+    "avisos": []
+   },
+   "archivos": [
+    "kit-salida/reporte-simulacro/ALERTA-TEMPRANA-24H.md",
+    "kit-salida/reporte-simulacro/NOTIFICACION-72H.md",
+    "kit-salida/reporte-simulacro/INFORME-FINAL.md"
+   ],
+   "sin_rellenar": []
+  },
+  "securitytxt": {
+   "demo": {
+    "valido": true,
+    "errores": []
+   },
+   "sitio": {
+    "valido": true,
+    "errores": []
+   }
+  },
+  "registro": {
+   "filas": 10,
+   "abiertas": 9,
+   "corregidas": 1
+  },
+  "checklist": {
+   "hecho": 7,
+   "pendiente": 0,
+   "fuera": 4
+  }
+ },
+ "sitio": {
+  "libro": {
+   "versiones": 3,
+   "sembradas": 1,
+   "hitos": 5
+  },
+  "reloj": {
+   "inicial": {
+    "alerta": "Fri, 13 Nov 2026, 09:00 UTC",
+    "notif": "Sun, 15 Nov 2026, 09:00 UTC",
+    "final": "Fri, 4 Dec 2026, 10:00 UTC",
+    "base": "corrective measure + 14 days",
+    "aviso": ""
+   },
+   "vulnerabilidad_sin_correccion": {
+    "pagina": {
+     "alerta": "Fri, 25 Dec 2026, 22:15 UTC",
+     "notif": "Sun, 27 Dec 2026, 22:15 UTC",
+     "final": "pending: starts when a fix is available",
+     "base": "corrective measure + 14 days",
+     "aviso": "The final report clock starts once a corrective measure is available."
+    },
+    "python": {
+     "tipo": "vulnerabilidad",
+     "conocimiento": "2026-12-24T22:15Z",
+     "alerta_temprana": "2026-12-25T22:15Z",
+     "notificacion": "2026-12-27T22:15Z",
+     "informe_final": null,
+     "base_final": "correccion+14d",
+     "avisos": [
+      "final_pendiente_de_correccion"
+     ]
+    }
+   },
+   "incidente": {
+    "pagina": {
+     "alerta": "Sat, 30 Jan 2027, 08:00 UTC",
+     "notif": "Mon, 1 Feb 2027, 08:00 UTC",
+     "final": "Sun, 28 Feb 2027, 10:00 UTC",
+     "base": "72 h notification + 1 month",
+     "aviso": ""
+    },
+    "python": {
+     "tipo": "incidente",
+     "conocimiento": "2027-01-29T08:00Z",
+     "alerta_temprana": "2027-01-30T08:00Z",
+     "notificacion": "2027-02-01T08:00Z",
+     "informe_final": "2027-02-28T10:00Z",
+     "base_final": "notificacion+1mes",
+     "avisos": []
+    }
+   }
+  },
+  "security_txt_sitio": {
+   "servido": true,
+   "valido": true,
+   "errores": []
+  },
+  "archivos": {
+   "/releases/v1.1.0/sbom.cdx.json": true,
+   "/releases/v1.1.0/sbom.spdx.json": true,
+   "/releases/v1.1.0/sbom.cdx.json.sigstore.json": true,
+   "/releases/cosign.pub": true,
+   "/releases/v1.2.0/vex.openvex.json": true,
+   "/kit-salida/reporte-simulacro/ALERTA-TEMPRANA-24H.md": true,
+   "/kit-salida/reporte-simulacro/NOTIFICACION-72H.md": true,
+   "/kit-salida/reporte-simulacro/INFORME-FINAL.md": true,
+   "/docs/ci/release-cra.yml": true,
+   "/docs/RUNBOOK-REPORTE.md": true
+  },
+  "axe_violaciones_total": 0,
+  "paginas_x_modos": 6,
+  "errores_js": [],
+  "movil_sin_scroll_horizontal": true
+ },
+ "pruebas": {
+  "ejecutadas": 15,
+  "ok": true,
+  "saltadas": 0
+ },
+ "criterios": {
+  "cada_release_publica_sbom_firmado": true,
+  "sbom_alterado_no_verifica": true,
+  "sbom_cyclonedx_y_spdx": true,
+  "vulnerabilidad_sembrada_detectada_solo_en_v1_1_0": true,
+  "borrador_de_reporte_con_plazos": true,
+  "kev_consultado": true,
+  "security_txt_valido": true,
+  "reloj_vulnerabilidad_igual_que_python": true,
+  "reloj_incidente_igual_que_python": true,
+  "libro_3_versiones_1_sembrada": true,
+  "archivos_servidos": true,
+  "axe_0": true,
+  "movil_ok": true,
+  "sin_errores_js": true,
+  "pruebas_ok": true
+ }
+}

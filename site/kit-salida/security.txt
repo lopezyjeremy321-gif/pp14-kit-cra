@@ -1,0 +1,6 @@
+# security.txt (RFC 9116) generado por kit-cra. Revíselo antes de la fecha Expires.
+Contact: mailto:security@coral.test
+Expires: 2027-05-31T18:54:35Z
+Preferred-Languages: en, es
+Canonical: https://coral.test/.well-known/security.txt
+Policy: https://coral.test/security/cvd

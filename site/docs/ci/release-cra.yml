@@ -1,0 +1,59 @@
+# kit-cra · workflow de release (cópielo a .github/workflows/release-cra.yml en su repo).
+# En cada tag v*: SBOM CycloneDX + SPDX (Syft), escaneo (Grype), firma sin claves con Sigstore (OIDC de GitHub),
+# VEX y publicación de todo junto al release. Equivale a scripts/release.py, que lo simula en local.
+# Está en docs/ci/ porque el token con el que se publicó este repo no tiene permiso para escribir workflows.
+name: release-cra
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write      # subir archivos al release
+  id-token: write      # firma sin claves con Sigstore (OIDC)
+jobs:
+  sbom-scan-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SBOM (CycloneDX y SPDX) con Syft
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          upload-artifact: false
+      - name: SBOM SPDX
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: sbom.spdx.json
+          upload-artifact: false
+      - name: Escaneo con Grype (falla si hay Critical)
+        id: scan
+        uses: anchore/scan-action@v6
+        with:
+          sbom: sbom.cdx.json
+          fail-build: true
+          severity-cutoff: critical
+          output-format: json
+          output-file: vulnerabilidades.grype.json
+      - name: Instalar cosign
+        uses: sigstore/cosign-installer@v3
+      - name: Firmar los SBOM (sin claves, registro de transparencia público)
+        run: |
+          for f in sbom.cdx.json sbom.spdx.json; do
+            cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"
+          done
+      - name: Verificar las firmas
+        run: |
+          for f in sbom.cdx.json sbom.spdx.json; do
+            cosign verify-blob --bundle "$f.sigstore.json" \
+              --certificate-identity-regexp "^https://github.com/${{ github.repository }}/" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com "$f"
+          done
+      - name: Publicar en el release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" --generate-notes || true
+          gh release upload "${{ github.ref_name }}" sbom.cdx.json sbom.spdx.json *.sigstore.json vulnerabilidades.grype.json --clobber

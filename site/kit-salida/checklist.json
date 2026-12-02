@@ -1,0 +1,90 @@
+[
+ {
+  "id": "sbom",
+  "ref": "Annex I, Part II (1)",
+  "en": "SBOM in a machine-readable format for every release",
+  "es": "SBOM legible por máquina en cada versión",
+  "evidencia": "releases/v*/sbom.cdx.json, sbom.spdx.json",
+  "estado": "hecho"
+ },
+ {
+  "id": "escaneo",
+  "ref": "Annex I, Part II (2)",
+  "en": "Vulnerabilities in components identified and tracked",
+  "es": "Vulnerabilidades de componentes identificadas y registradas",
+  "evidencia": "kit-salida/registro-vulnerabilidades.json",
+  "estado": "hecho"
+ },
+ {
+  "id": "firma",
+  "ref": "Annex I, Part II (7)",
+  "en": "Updates distributed securely (signed artifacts)",
+  "es": "Actualizaciones distribuidas de forma segura (artefactos firmados)",
+  "evidencia": "releases/v*/*.sigstore.json + releases/cosign.pub",
+  "estado": "hecho"
+ },
+ {
+  "id": "cvd",
+  "ref": "Annex I, Part II (5)",
+  "en": "Coordinated vulnerability disclosure policy",
+  "es": "Política de divulgación coordinada de vulnerabilidades",
+  "evidencia": "kit-salida/POLITICA-CVD.en.md, .es.md",
+  "estado": "hecho"
+ },
+ {
+  "id": "contacto",
+  "ref": "Annex I, Part II (6)",
+  "en": "Contact address for vulnerability reports (security.txt)",
+  "es": "Dirección de contacto para reportes (security.txt)",
+  "evidencia": "kit-salida/security.txt",
+  "estado": "hecho"
+ },
+ {
+  "id": "vex",
+  "ref": "Annex I, Part II (4)",
+  "en": "Advisories on fixed vulnerabilities (VEX + advisory)",
+  "es": "Avisos sobre vulnerabilidades corregidas (VEX + aviso)",
+  "evidencia": "releases/v*/vex.openvex.json",
+  "estado": "hecho"
+ },
+ {
+  "id": "reporte",
+  "ref": "Art. 14",
+  "en": "24 h / 72 h / final report drafts and a drill",
+  "es": "Borradores 24 h / 72 h / final y un simulacro",
+  "evidencia": "kit-salida/reporte-simulacro/",
+  "estado": "hecho"
+ },
+ {
+  "id": "soporte",
+  "ref": "Art. 13(8)",
+  "en": "Support period defined (at least 5 years unless shorter use)",
+  "es": "Periodo de soporte definido (mínimo 5 años salvo uso más corto)",
+  "evidencia": null,
+  "estado": "fuera"
+ },
+ {
+  "id": "clasificacion",
+  "ref": "Art. 7, Annex III-IV",
+  "en": "Product classification (default, important, critical)",
+  "es": "Clasificación del producto (por defecto, importante, crítico)",
+  "evidencia": null,
+  "estado": "fuera"
+ },
+ {
+  "id": "riesgos",
+  "ref": "Art. 13(2)",
+  "en": "Cybersecurity risk assessment",
+  "es": "Evaluación de riesgos de ciberseguridad",
+  "evidencia": null,
+  "estado": "fuera"
+ },
+ {
+  "id": "conformidad",
+  "ref": "Art. 28, 32",
+  "en": "Conformity assessment, EU declaration, CE marking",
+  "es": "Evaluación de conformidad, declaración UE, marcado CE",
+  "evidencia": null,
+  "estado": "fuera"
+ }
+]

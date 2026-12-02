@@ -1,0 +1,1735 @@
+{
+ "matches": [
+  {
+   "vulnerability": {
+    "id": "GHSA-37ch-88jc-xwx2",
+    "dataSource": "https://github.com/advisories/GHSA-37ch-88jc-xwx2",
+    "namespace": "github:language:javascript",
+    "severity": "High",
+    "urls": [
+     "https://github.com/pillarjs/path-to-regexp/security/advisories/GHSA-37ch-88jc-xwx2",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-4867",
+     "https://blakeembrey.com/posts/2024-09-web-redos",
+     "https://cna.openjsf.org/security-advisories.html",
+     "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+     "https://github.com/pillarjs/path-to-regexp/releases/tag/v.0.1.13"
+    ],
+    "description": "path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "metrics": {
+       "baseScore": 7.5,
+       "exploitabilityScore": 3.9,
+       "impactScore": 3.6
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2026-4867",
+      "epss": 0.00778,
+      "percentile": 0.57049,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2026-4867",
+      "cwe": "CWE-1333",
+      "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "0.1.13"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "0.1.13",
+       "date": "2026-03-28",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.5835
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-4867",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-4867",
+     "namespace": "nvd:cpe",
+     "severity": "High",
+     "urls": [
+      "https://blakeembrey.com/posts/2024-09-web-redos",
+      "https://cna.openjsf.org/security-advisories.html",
+      "https://github.com/advisories/GHSA-9wv6-86v2-598j"
+     ],
+     "description": "Impact:\n\nA bad regular expression is generated any time you have three or more parameters within a single segment, separated by something that is not a period (.). For example, /:a-:b-:c or /:a-:b-:c-:d. The backtrack protection added in path-to-regexp@0.1.12 only prevents ambiguity for two parameters. With three or more, the generated lookahead does not block single separator characters, so capture groups overlap and cause catastrophic backtracking.\n\nPatches:\n\nUpgrade to path-to-regexp@0.1.13\n\nCustom regex patterns in route definitions (e.g., /:a-:b([^-/]+)-:c([^-/]+)) are not affected because they override the default capture group.\n\nWorkarounds:\n\nAll versions can be patched by providing a custom regular expression for parameters after the first in a single segment. As long as the custom regular expression does not match the text before the parameter, you will be safe. For example, change /:a-:b-:c to /:a-:b([^-/]+)-:c([^-/]+).\n\nIf paths cannot be rewritten and versions cannot be upgraded, another alternative is to limit the URL length.",
+     "cvss": [
+      {
+       "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "metrics": {
+        "baseScore": 7.5,
+        "exploitabilityScore": 3.9,
+        "impactScore": 3.6
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2026-4867",
+       "epss": 0.00778,
+       "percentile": 0.57049,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2026-4867",
+       "cwe": "CWE-1333",
+       "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "path-to-regexp",
+       "version": "0.1.12"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-37ch-88jc-xwx2",
+      "versionConstraint": "<0.1.13 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "0.1.13"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/path-to-regexp@0.1.12?package-id=56362847cca9d4db",
+    "name": "path-to-regexp",
+    "version": "0.1.12",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "MIT"
+    ],
+    "cpes": [
+     "cpe:2.3:a:pillarjs:path-to-regexp:0.1.12:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/path-to-regexp@0.1.12",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-27r3-jxmh-p828",
+    "dataSource": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+    "namespace": "github:language:javascript",
+    "severity": "High",
+    "urls": [
+     "https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-111181",
+     "https://github.com/expressjs/body-parser/commit/1260c3845f54502a05a87594f09a334786bb34d7",
+     "https://github.com/expressjs/body-parser/commit/f7075eae3a84c3473ab4bf0a777da28db208e916",
+     "https://cna.openjsf.org/security-advisories.html",
+     "https://github.com/expressjs/body-parser/releases/tag/1.20.9",
+     "https://github.com/expressjs/body-parser/releases/tag/v2.4.0"
+    ],
+    "description": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "metrics": {
+       "baseScore": 7.5,
+       "exploitabilityScore": 3.9,
+       "impactScore": 3.6
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2026-111181",
+      "epss": 0.00473,
+      "percentile": 0.425,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2026-111181",
+      "cwe": "CWE-248",
+      "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "1.20.9"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "1.20.9",
+       "date": "2026-10-24",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.35475
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-111181",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-111181",
+     "namespace": "nvd:cpe",
+     "severity": "High",
+     "urls": [
+      "https://cna.openjsf.org/security-advisories.html",
+      "https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828"
+     ],
+     "description": "body-parser is body parsing middleware for Node.js and Express. In versions before 1.20.9 and in versions from 2.0.0 before 2.4.0, a single request can crash any application using body-parser with default options. When a request carries a Content-Encoding such as gzip, body-parser pipes it into a decompression stream and, after reading the body, leaves that stream with no error listener. A payload of one valid compressed frame followed by trailing bytes decodes and the application responds normally, but the trailing bytes then reach the already-finished decoder, which emits an error that is re-thrown as an uncaught exception and terminates the process. No matching route is required because body parsing runs before routing, so any endpoint that parses a body is affected. The issue is fixed in body-parser 2.4.0 and 1.20.9, and users should upgrade to one of those versions or later. As a workaround, disable request-body inflation (set the body-parser inflate option to false) so encoded requests are rejected before any decompression stream is created.",
+     "cvss": [
+      {
+       "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "metrics": {
+        "baseScore": 7.5,
+        "exploitabilityScore": 3.9,
+        "impactScore": 3.6
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2026-111181",
+       "epss": 0.00473,
+       "percentile": 0.425,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2026-111181",
+       "cwe": "CWE-248",
+       "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "body-parser",
+       "version": "1.20.3"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-27r3-jxmh-p828",
+      "versionConstraint": "<1.20.9 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "1.20.9"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/body-parser@1.20.3?package-id=a7e36568f4f15ed6",
+    "name": "body-parser",
+    "version": "1.20.3",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "MIT"
+    ],
+    "cpes": [
+     "cpe:2.3:a:openjsf:body-parser:1.20.3:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/body-parser@1.20.3",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-6rw7-vpxm-498p",
+    "dataSource": "https://github.com/advisories/GHSA-6rw7-vpxm-498p",
+    "namespace": "github:language:javascript",
+    "severity": "Medium",
+    "urls": [
+     "https://github.com/ljharb/qs/security/advisories/GHSA-6rw7-vpxm-498p",
+     "https://nvd.nist.gov/vuln/detail/CVE-2025-15284",
+     "https://github.com/ljharb/qs/commit/3086902ecf7f088d0d1803887643ac6c03d415b9"
+    ],
+    "description": "qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "metrics": {
+       "baseScore": 3.7,
+       "exploitabilityScore": 2.3,
+       "impactScore": 1.5
+      },
+      "vendorMetadata": {}
+     },
+     {
+      "type": "Secondary",
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L",
+      "metrics": {
+       "baseScore": 6.3
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2025-15284",
+      "epss": 0.00466,
+      "percentile": 0.42055,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2025-15284",
+      "cwe": "CWE-20",
+      "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "6.14.1"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "6.14.1",
+       "date": "2026-01-01",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.233
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-15284",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2025-15284",
+     "namespace": "nvd:cpe",
+     "severity": "Medium",
+     "urls": [
+      "https://github.com/ljharb/qs/commit/3086902ecf7f088d0d1803887643ac6c03d415b9",
+      "https://github.com/ljharb/qs/security/advisories/GHSA-6rw7-vpxm-498p"
+     ],
+     "description": "Improper Input Validation vulnerability in qs (parse modules) allows HTTP DoS.\n\nThis issue affects qs: < 6.14.1.\n\n\nSummary\n\n\n\n\n\nThe arrayLimit\u00a0option in qs did not enforce limits for bracket notation (a[]=1&a[]=2), only for indexed notation (a[0]=1). This is a consistency bug; arrayLimit\u00a0should apply uniformly across all array notations.\n\n\n\nNote:\u00a0The default parameterLimit\u00a0of 1000 effectively mitigates the DoS scenario originally described. With default options, bracket notation cannot produce arrays larger than parameterLimit\u00a0regardless of arrayLimit, because each a[]=valueconsumes one parameter slot. The severity has been reduced accordingly.\n\nDetails\n\n\n\n\n\nThe arrayLimit\u00a0option only checked limits for indexed notation (a[0]=1&a[1]=2) but did not enforce it for bracket notation (a[]=1&a[]=2).\n\n\n\nVulnerable code\u00a0(lib/parse.js:159-162):\n\n\n\nif (root === '[]' && options.parseArrays) {\n    obj = utils.combine([], leaf);  // No arrayLimit check\n}\n\n\n\n\n\n\n\nWorking code\u00a0(lib/parse.js:175):\n\n\n\nelse if (index <= options.arrayLimit) {  // Limit checked here\n    obj = [];\n    obj[index] = leaf;\n}\n\n\n\n\n\n\n\nThe bracket notation handler at line 159 uses utils.combine([], leaf)\u00a0without validating against options.arrayLimit, while indexed notation at line 175 checks index <= options.arrayLimit\u00a0before creating arrays.\n\n\n\n\n\nPoC\n\n\n\n\n\nconst qs = require('qs');\nconst result = qs.parse('a[]=1&a[]=2&a[]=3&a[]=4&a[]=5&a[]=6', { arrayLimit: 5 });\nconsole.log(result.a.length);  // Output: 6 (should be max 5)\n\n\n\n\n\n\n\nNote on parameterLimit interaction:\u00a0The original advisory's \"DoS demonstration\" claimed a length of 10,000, but parameterLimit\u00a0(default: 1000) caps parsing to 1,000 parameters. With default options, the actual output is 1,000, not 10,000.\n\nImpact\n\n\n\nConsistency bug in arrayLimit\u00a0enforcement. With default parameterLimit, the practical DoS risk is negligible since parameterLimit\u00a0already caps the total number of parsed parameters (and thus array elements from bracket notation). The risk increases only when parameterLimit\u00a0is explicitly set to a very high value.",
+     "cvss": [
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "4.0",
+       "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+       "metrics": {
+        "baseScore": 6.3
+       },
+       "vendorMetadata": {}
+      },
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "metrics": {
+        "baseScore": 3.7,
+        "exploitabilityScore": 2.3,
+        "impactScore": 1.5
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2025-15284",
+       "epss": 0.00466,
+       "percentile": 0.42055,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2025-15284",
+       "cwe": "CWE-20",
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "qs",
+       "version": "6.13.0"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-6rw7-vpxm-498p",
+      "versionConstraint": "<6.14.1 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "6.14.1"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/qs@6.13.0?package-id=c8470b602d5a2a1c",
+    "name": "qs",
+    "version": "6.13.0",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "BSD-3-Clause"
+    ],
+    "cpes": [
+     "cpe:2.3:a:qs_project:qs:6.13.0:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/qs@6.13.0",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-6pq8-jhm2-2vcw",
+    "dataSource": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+    "namespace": "github:language:javascript",
+    "severity": "Medium",
+    "urls": [
+     "https://github.com/ljharb/qs/security/advisories/GHSA-6pq8-jhm2-2vcw",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-110816",
+     "https://github.com/ljharb/qs/commit/a952e7519338ef0cfb25694a2988848f93333727",
+     "https://github.com/ljharb/qs/releases/tag/v6.16.1"
+    ],
+    "description": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "metrics": {
+       "baseScore": 5.3,
+       "exploitabilityScore": 3.9,
+       "impactScore": 1.5
+      },
+      "vendorMetadata": {}
+     },
+     {
+      "type": "Secondary",
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "metrics": {
+       "baseScore": 6.3
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2026-110816",
+      "epss": 0.00423,
+      "percentile": 0.38607,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2026-110816",
+      "cwe": "CWE-248",
+      "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+      "type": "Secondary"
+     },
+     {
+      "cve": "CVE-2026-110816",
+      "cwe": "CWE-704",
+      "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "6.16.1"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "6.16.1",
+       "date": "2026-10-27",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.22842
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-110816",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-110816",
+     "namespace": "nvd:cpe",
+     "severity": "Medium",
+     "urls": [
+      "https://github.com/ljharb/qs/commit/a952e7519338ef0cfb25694a2988848f93333727",
+      "https://github.com/ljharb/qs/security/advisories/GHSA-6pq8-jhm2-2vcw"
+     ],
+     "description": "### Summary\n\n\n\n`qs.stringify` with `arrayFormat: 'comma'` throws `TypeError: Cannot convert object to primitive value` when an array element cannot be coerced to a string, such as an object with an own non-callable `toString` (`{ \"toString\": \"x\" }`) or a null-prototype object. The comma format joins array elements with `Array.prototype.join` and, under `encodeValuesOnly`, first passes each element through `String()` in `utils.encode`; neither guards against an element whose string coercion fails.\n\n\n\n### Details\n\n\n\nIn `lib/stringify.js`, the comma branch collapses the array with `obj.join(',')`. For an element whose own `toString` is not callable, `ToPrimitive` skips it, falls through to `Object.prototype.valueOf` (which returns the object itself), and throws. Under `encodeValuesOnly: true`, the same element first reaches `String(str)` in `utils.encode` (`lib/utils.js`) and throws there. Nested arrays (`{ \"a\": [[{ \"toString\": \"x\" }]] }`) throw the same way, through `Array.prototype.toString`. The `indices`, `brackets`, and `repeat` formats walk into object elements instead of coercing them, and are not affected.\n\n\n\nSuch elements can come from untrusted input. `JSON.parse` produces `{ \"a\": [{ \"toString\": \"x\" }] }` with no qs option involved. `qs.parse(\"a[0][toString]=x\", { allowPrototypes: true })` keeps the `toString` key, and `qs.parse(\"a[][b]=c\", { plainObjects: true })` produces a null-prototype element; the default parse options drop `toString` and produce ordinary objects, which do not throw. Express 4's default `query parser`, Express 5's `extended` query parser, and body-parser's `urlencoded({ extended: true })` all call `qs.parse` with `allowPrototypes: true`.\n\n\n\n#### PoC\n\n\n\n```js\n\n\n\nvar qs = require(\"qs\");\n\n\n\nqs.stringify(JSON.parse(\"{\\\"a\\\":[{\\\"toString\\\":\\\"x\\\"}]}\"), { arrayFormat: \"comma\" });\n\n\n\nqs.stringify(qs.parse(\"a[0][toString]=x\", { allowPrototypes: true }), { arrayFormat: \"comma\" });\n\n\n\nqs.stringify(qs.parse(\"a[][b]=c\", { plainObjects: true }), { arrayFormat: \"comma\", encodeValuesOnly: true });\n\n\n\n// TypeError: Cannot convert object to primitive value\n\n\n\n```\n\n\n\n#### Fix\n\n\n\nApplied in a952e75 on `main` and released as v6.16.1: an element whose string coercion would fail is coerced to its primitive `valueOf`, if any, or else to `Object.prototype.toString`, so it renders as `[object Object]`, the same as any other object element already does under the comma format. Nested arrays are walked the way `join` walks them. Every input that did not previously throw serializes exactly as before, and a `toString` or `valueOf` that itself throws still propagates.\n\n\n\n### Affected versions\n\n\n\n`>=6.7.0 <6.16.1`, fixed in v6.16.1.\n\n\n\nThe `join` path was introduced with the comma format in b84acba and first shipped in v6.7.0; v6.6.x and earlier ignore `arrayFormat: 'comma'` and are not affected. The `encodeValuesOnly` `String()` site was introduced in 4c4b23d (v6.11.1); before that, the same input throws at `join`. Every release from v6.7.0 through v6.16.0 is affected.\n\n\n\n### Impact\n\n\n\nAn unauthenticated request can make any code path that re-serializes attacker-influenced data with `qs.stringify` and `arrayFormat: 'comma'` (for example, rebuilding a query string from `req.query` for a redirect or an upstream request, or serializing a parsed JSON body) throw synchronously. In a typical Node.js HTTP framework the throw is caught by the framework error boundary and the affected request returns a 500; the process survives and other requests are unaffected. Where the call runs outside an error boundary, such as an `async` Express 4 handler (where the throw becomes an unhandled promise rejection) or a bare `http` request handler, the process exits, so the impact in that case depends on the application error handling rather than on qs. The default `arrayFormat` (`indices`) is not affected.",
+     "cvss": [
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "4.0",
+       "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+       "metrics": {
+        "baseScore": 6.3
+       },
+       "vendorMetadata": {}
+      },
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "metrics": {
+        "baseScore": 5.3,
+        "exploitabilityScore": 3.9,
+        "impactScore": 1.5
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2026-110816",
+       "epss": 0.00423,
+       "percentile": 0.38607,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2026-110816",
+       "cwe": "CWE-248",
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary"
+      },
+      {
+       "cve": "CVE-2026-110816",
+       "cwe": "CWE-704",
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "qs",
+       "version": "6.13.0"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-6pq8-jhm2-2vcw",
+      "versionConstraint": ">=6.7.0,<=6.16.0 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "6.16.1"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/qs@6.13.0?package-id=c8470b602d5a2a1c",
+    "name": "qs",
+    "version": "6.13.0",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "BSD-3-Clause"
+    ],
+    "cpes": [
+     "cpe:2.3:a:qs_project:qs:6.13.0:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/qs@6.13.0",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-4mjr-xmp4-gh2g",
+    "dataSource": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
+    "namespace": "github:language:javascript",
+    "severity": "Medium",
+    "urls": [
+     "https://github.com/ljharb/qs/security/advisories/GHSA-4mjr-xmp4-gh2g",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-82417",
+     "https://github.com/ljharb/qs/commit/e83d321ffafb38cf210683ac31714fce6ce1c6c6"
+    ],
+    "description": "qs: Denial of Service via Attacker Controlled isBuffer",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "metrics": {
+       "baseScore": 5.3,
+       "exploitabilityScore": 3.9,
+       "impactScore": 1.5
+      },
+      "vendorMetadata": {}
+     },
+     {
+      "type": "Secondary",
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "metrics": {
+       "baseScore": 6.3
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2026-82417",
+      "epss": 0.00396,
+      "percentile": 0.35916,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2026-82417",
+      "cwe": "CWE-248",
+      "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+      "type": "Secondary"
+     },
+     {
+      "cve": "CVE-2026-82417",
+      "cwe": "CWE-703",
+      "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "6.16.0"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "6.16.0",
+       "date": "2026-09-02",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.21384
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-82417",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-82417",
+     "namespace": "nvd:cpe",
+     "severity": "Medium",
+     "urls": [
+      "https://github.com/ljharb/qs/commit/e83d321ffafb38cf210683ac31714fce6ce1c6c6",
+      "https://github.com/ljharb/qs/security/advisories/GHSA-4mjr-xmp4-gh2g"
+     ],
+     "description": "### Summary\n\n\n\n`qs.stringify` throws a `TypeError` when it serializes an object whose own `constructor` property has a truthy, non-callable `isBuffer` member. `utils.isBuffer` duck-types buffers by calling `obj.constructor.isBuffer(obj)` after checking only that the property is truthy, so a value such as `{ constructor: { isBuffer: \"x\" } }` makes the call throw `TypeError: obj.constructor.isBuffer is not a function`.\n\n\n\n### Details\n\n\n\n`lib/stringify.js:127` calls `utils.isBuffer` on every non-primitive value it serializes. `utils.isBuffer` (`lib/utils.js:332`) reads `obj.constructor.isBuffer` and invokes it without verifying that it is a function. `constructor` and `isBuffer` are ordinary property names, so any object carrying them as own properties reaches the unchecked call.\n\n\n\nSuch an object can be built from untrusted input. `qs.parse(\"x[constructor][isBuffer]=y\", { plainObjects: true })` or `{ allowPrototypes: true }` keeps the `constructor` key as an own property (the default parse options drop it), and `JSON.parse(\"{\\\"a\\\":{\\\"constructor\\\":{\\\"isBuffer\\\":\\\"x\\\"}}}\")` produces the same shape with no qs option involved. Express 4 with its default `query parser` setting and body-parser with `extended: true` both call `qs.parse` with `allowPrototypes: true`, so on those stacks `req.query` and `req.body` can carry the shape directly.\n\n\n\n#### PoC\n\n\n\n```js\n\n\n\nvar qs = require(\"qs\");\n\n\n\nqs.stringify(qs.parse(\"x[constructor][isBuffer]=y\", { plainObjects: true }));\n\n\n\nqs.stringify(JSON.parse(\"{\\\"a\\\":{\\\"constructor\\\":{\\\"isBuffer\\\":\\\"x\\\"}}}\"));\n\n\n\n// TypeError: obj.constructor.isBuffer is not a function\n\n\n\n//     at Object.isBuffer (lib/utils.js:332:78)\n\n\n\n//     at stringify (lib/stringify.js:127:45)\n\n\n\n```\n\n\n\n#### Fix\n\n\n\n`lib/utils.js`, applied in e83d321 on `main` and released as v6.16.0:\n\n\n\n```diff\n\n\n\n- return !!(obj.constructor && obj.constructor.isBuffer && obj.constructor.isBuffer(obj));\n\n\n\n+ return !!(obj.constructor && typeof obj.constructor.isBuffer === \"function\" && obj.constructor.isBuffer(obj));\n\n\n\n```\n\n\n\nReal `Buffer`, `safer-buffer`, and browserify `buffer` polyfill instances serialize exactly as before; only the throw is removed.\n\n\n\n### Affected versions\n\n\n\n`>=2.2.5 <6.16.0`, fixed in v6.16.0.\n\n\n\nThe unguarded duck-type was introduced in 3768a75 and first shipped in v2.2.5 (September 2014). v2.2.4 and earlier used `Buffer.isBuffer` and are not affected. Every release from v2.2.5 through v6.15.3 contains the unguarded call.\n\n\n\n### Impact\n\n\n\nAn unauthenticated request can make any code path that re-serializes attacker-influenced data with `qs.stringify` (for example, rebuilding a query string from `req.query` for a redirect or an upstream request, or serializing a parsed JSON body) throw synchronously. In a typical Node.js HTTP framework the throw is caught by the framework error boundary and the affected request returns a 500; the process survives and other requests are unaffected. Where the call runs outside an error boundary, such as an `async` Express 4 handler (where the throw becomes an unhandled promise rejection) or a background job, the process exits, so the impact in that case depends on the application error handling rather than on qs.",
+     "cvss": [
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "4.0",
+       "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+       "metrics": {
+        "baseScore": 6.3
+       },
+       "vendorMetadata": {}
+      },
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "metrics": {
+        "baseScore": 5.3,
+        "exploitabilityScore": 3.9,
+        "impactScore": 1.5
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2026-82417",
+       "epss": 0.00396,
+       "percentile": 0.35916,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2026-82417",
+       "cwe": "CWE-248",
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary"
+      },
+      {
+       "cve": "CVE-2026-82417",
+       "cwe": "CWE-703",
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "qs",
+       "version": "6.13.0"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-4mjr-xmp4-gh2g",
+      "versionConstraint": ">=2.2.5,<6.16.0 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "6.16.0"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/qs@6.13.0?package-id=c8470b602d5a2a1c",
+    "name": "qs",
+    "version": "6.13.0",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "BSD-3-Clause"
+    ],
+    "cpes": [
+     "cpe:2.3:a:qs_project:qs:6.13.0:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/qs@6.13.0",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-q8mj-m7cp-5q26",
+    "dataSource": "https://github.com/advisories/GHSA-q8mj-m7cp-5q26",
+    "namespace": "github:language:javascript",
+    "severity": "Medium",
+    "urls": [
+     "https://github.com/ljharb/qs/security/advisories/GHSA-q8mj-m7cp-5q26",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-8723",
+     "https://github.com/ljharb/qs/commit/21f80b33e5c8b3f7eba1034fff0da4a4a37a1d41"
+    ],
+    "description": "qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "metrics": {
+       "baseScore": 5.3,
+       "exploitabilityScore": 3.9,
+       "impactScore": 1.5
+      },
+      "vendorMetadata": {}
+     },
+     {
+      "type": "Secondary",
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "metrics": {
+       "baseScore": 6.3
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2026-8723",
+      "epss": 0.00358,
+      "percentile": 0.31608,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2026-8723",
+      "cwe": "CWE-476",
+      "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "6.15.2"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "6.15.2",
+       "date": "2026-05-23",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.19332000000000002
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-8723",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-8723",
+     "namespace": "nvd:cpe",
+     "severity": "Medium",
+     "urls": [
+      "https://github.com/ljharb/qs/commit/21f80b33e5c8b3f7eba1034fff0da4a4a37a1d41",
+      "https://github.com/ljharb/qs/security/advisories/GHSA-q8mj-m7cp-5q26"
+     ],
+     "description": "### Summary\n\n\n\n`qs.stringify` throws `TypeError` when called with `arrayFormat: 'comma'` and `encodeValuesOnly: true` on an array containing `null` or `undefined`. The throw is synchronous and not handled by any of qs's null-related options (`skipNulls`, `strictNullHandling`).\n\n\n\n### Details\n\n\n\nIn the comma + `encodeValuesOnly` branch, `lib/stringify.js:145` mapped the array through the raw encoder before joining:\n\n\n\n```js\n\n\n\nobj = utils.maybeMap(obj, encoder);\n\n\n\n```\n\n\n\n`utils.encode` (`lib/utils.js:195`) reads `str.length` with no null guard, so a `null` or `undefined` element throws `TypeError`. `skipNulls` and `strictNullHandling` are both checked in the per-element loop below this line and never get a chance to run.\n\n\n\nSame class of bug as the filter-array path fixed in 0c180a4. The vulnerable shape of the comma + `encodeValuesOnly` branch was introduced in 4c4b23d (\"encode comma values more consistently\", PR #463, 2023-01-19), first released in v6.11.1.\n\n\n\n#### PoC\n\n\n\n```js\n\n\n\nconst qs = require('qs');\n\n\n\nqs.stringify({ a: [null, 'b'] },      { arrayFormat: 'comma', encodeValuesOnly: true });\n\n\n\nqs.stringify({ a: [undefined, 'b'] }, { arrayFormat: 'comma', encodeValuesOnly: true });\n\n\n\nqs.stringify({ a: [null] },           { arrayFormat: 'comma', encodeValuesOnly: true });\n\n\n\n// TypeError: Cannot read properties of null (reading 'length')\n\n\n\n//     at encode (lib/utils.js:195:13)\n\n\n\n//     at Object.maybeMap (lib/utils.js:322:37)\n\n\n\n//     at stringify (lib/stringify.js:145:25)\n\n\n\n```\n\n\n\n#### Fix\n\n\n\n`lib/stringify.js:145`, applied in 21f80b3 on `main` and released as v6.15.2:\n\n\n\n```diff\n\n\n\n- obj = utils.maybeMap(obj, encoder);\n\n\n\n+ obj = utils.maybeMap(obj, function (v) {\n\n\n\n+     return v == null ? v : encoder(v);\n\n\n\n+ });\n\n\n\n```\n\n\n\n`null` and `undefined` now pass through `maybeMap` unchanged and reach the `join(',')` step as-is. For `{ a: [null, 'b'] }` this produces `a=,b`, matching the non-`encodeValuesOnly` comma path (which already joins before encoding and produces `a=%2Cb` for the same input). Single-element `[null]` arrays still collapse via the existing `obj.join(',') || null` and remain subject to `skipNulls` / `strictNullHandling` in the main loop.\n\n\n\n### Affected versions\n\n\n\n`>=6.11.1 <6.15.2` \u2014 fixed in v6.15.2.\n\n\n\nThe vulnerable code shape was introduced in 4c4b23d and first shipped in v6.11.1. Earlier versions \u2014 including all of 6.7.x, 6.8.x, 6.9.x, 6.10.x, and 6.11.0 \u2014 implemented the comma + `encodeValuesOnly` path differently (joining before encoding) and are not affected. Empirically verified across released versions.\n\n\n\n### Impact\n\n\n\nApplication code that calls `qs.stringify` with both `arrayFormat: 'comma'` and `encodeValuesOnly: true` (both non-default) on input that may contain a `null` or `undefined` array element will throw synchronously instead of producing a query string. In a typical Node.js HTTP framework (Express, Fastify, Koa, hapi) the sync throw is caught by the framework's error boundary and the affected request returns a 500; the worker process does not exit and subsequent requests are unaffected. The \"kills the worker process\" framing applies only to call sites outside a request-handler error boundary (background jobs, startup paths, stream pipelines) or to deployments with framework error handling explicitly disabled.\n\n\n\nThe vulnerable input is a `null` or `undefined` entry inside an array; this is reachable from JSON request bodies or from application code constructing arrays from user input, but not from standard HTML form submissions (which produce strings or omitted fields, not literal `null`).",
+     "cvss": [
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "4.0",
+       "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+       "metrics": {
+        "baseScore": 6.3
+       },
+       "vendorMetadata": {}
+      },
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "metrics": {
+        "baseScore": 5.3,
+        "exploitabilityScore": 3.9,
+        "impactScore": 1.5
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2026-8723",
+       "epss": 0.00358,
+       "percentile": 0.31608,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2026-8723",
+       "cwe": "CWE-476",
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "qs",
+       "version": "6.13.0"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-q8mj-m7cp-5q26",
+      "versionConstraint": ">=6.11.1,<=6.15.1 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "6.15.2"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/qs@6.13.0?package-id=c8470b602d5a2a1c",
+    "name": "qs",
+    "version": "6.13.0",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "BSD-3-Clause"
+    ],
+    "cpes": [
+     "cpe:2.3:a:qs_project:qs:6.13.0:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/qs@6.13.0",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-w7fw-mjwx-w883",
+    "dataSource": "https://github.com/advisories/GHSA-w7fw-mjwx-w883",
+    "namespace": "github:language:javascript",
+    "severity": "Low",
+    "urls": [
+     "https://github.com/ljharb/qs/security/advisories/GHSA-w7fw-mjwx-w883",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-2391",
+     "https://github.com/ljharb/qs/commit/f6a7abff1f13d644db9b05fe4f2c98ada6bf8482"
+    ],
+    "description": "qs's arrayLimit bypass in comma parsing allows denial of service",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "metrics": {
+       "baseScore": 3.7,
+       "exploitabilityScore": 2.3,
+       "impactScore": 1.5
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2026-2391",
+      "epss": 0.00534,
+      "percentile": 0.46552,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2026-2391",
+      "cwe": "CWE-20",
+      "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "6.14.2"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "6.14.2",
+       "date": "2026-03-04",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.17889
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-2391",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-2391",
+     "namespace": "nvd:cpe",
+     "severity": "High",
+     "urls": [
+      "https://github.com/ljharb/qs/commit/f6a7abff1f13d644db9b05fe4f2c98ada6bf8482",
+      "https://github.com/ljharb/qs/security/advisories/GHSA-w7fw-mjwx-w883"
+     ],
+     "description": "### Summary\nThe `arrayLimit` option in qs does not enforce limits for comma-separated values when `comma: true` is enabled, allowing attackers to cause denial-of-service via memory exhaustion. This is a bypass of the array limit enforcement, similar to the bracket notation bypass addressed in GHSA-6rw7-vpxm-498p (CVE-2025-15284).\n\n### Details\nWhen the `comma` option is set to `true` (not the default, but configurable in applications), qs allows parsing comma-separated strings as arrays (e.g., `?param=a,b,c` becomes `['a', 'b', 'c']`). However, the limit check for `arrayLimit` (default: 20) and the optional throwOnLimitExceeded occur after the comma-handling logic in `parseArrayValue`, enabling a bypass. This permits creation of arbitrarily large arrays from a single parameter, leading to excessive memory allocation.\n\n**Vulnerable code** (lib/parse.js: lines ~40-50):\n```js\nif (val && typeof val === 'string' && options.comma && val.indexOf(',') > -1) {\n\u00a0 \u00a0 return val.split(',');\n}\n\nif (options.throwOnLimitExceeded && currentArrayLength >= options.arrayLimit) {\n\u00a0 \u00a0 throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');\n}\n\nreturn val;\n```\nThe `split(',')` returns the array immediately, skipping the subsequent limit check. Downstream merging via `utils.combine` does not prevent allocation, even if it marks overflows for sparse arrays.This discrepancy allows attackers to send a single parameter with millions of commas (e.g., `?param=,,,,,,,,...`), allocating massive arrays in memory without triggering limits. It bypasses the intent of `arrayLimit`, which is enforced correctly for indexed (`a[0]=`) and bracket (`a[]=`) notations (the latter fixed in v6.14.1 per GHSA-6rw7-vpxm-498p).\n\n### PoC\n**Test 1 - Basic bypass:**\n```\nnpm install qs\n```\n\n```js\nconst qs = require('qs');\n\nconst payload = 'a=' + ','.repeat(25);  // 26 elements after split (bypasses arrayLimit: 5)\nconst options = { comma: true, arrayLimit: 5, throwOnLimitExceeded: true };\n\ntry {\n\u00a0 const result = qs.parse(payload, options);\n\u00a0 console.log(result.a.length);  // Outputs: 26 (bypass successful)\n} catch (e) {\n\u00a0 console.log('Limit enforced:', e.message);  // Not thrown\n}\n```\n**Configuration:**\n- `comma: true`\n- `arrayLimit: 5`\n- `throwOnLimitExceeded: true`\n\nExpected: Throws \"Array limit exceeded\" error.\nActual: Parses successfully, creating an array of length 26.\n\n\n### Impact\nDenial of Service (DoS) via memory exhaustion.",
+     "cvss": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "metrics": {
+        "baseScore": 7.5,
+        "exploitabilityScore": 3.9,
+        "impactScore": 3.6
+       },
+       "vendorMetadata": {}
+      },
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "4.0",
+       "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+       "metrics": {
+        "baseScore": 6.3
+       },
+       "vendorMetadata": {}
+      },
+      {
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "metrics": {
+        "baseScore": 3.7,
+        "exploitabilityScore": 2.3,
+        "impactScore": 1.5
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2026-2391",
+       "epss": 0.00534,
+       "percentile": 0.46552,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2026-2391",
+       "cwe": "CWE-20",
+       "source": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "qs",
+       "version": "6.13.0"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-w7fw-mjwx-w883",
+      "versionConstraint": ">=6.7.0,<=6.14.1 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "6.14.2"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/qs@6.13.0?package-id=c8470b602d5a2a1c",
+    "name": "qs",
+    "version": "6.13.0",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "BSD-3-Clause"
+    ],
+    "cpes": [
+     "cpe:2.3:a:qs_project:qs:6.13.0:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/qs@6.13.0",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-v422-hmwv-36x6",
+    "dataSource": "https://github.com/advisories/GHSA-v422-hmwv-36x6",
+    "namespace": "github:language:javascript",
+    "severity": "Low",
+    "urls": [
+     "https://github.com/expressjs/body-parser/security/advisories/GHSA-v422-hmwv-36x6",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-12590",
+     "https://github.com/expressjs/body-parser/pull/698",
+     "https://github.com/expressjs/body-parser/pull/741",
+     "https://github.com/expressjs/body-parser/commit/2322e111cc321413ec2b7b76d01be533d3de9d7d",
+     "https://github.com/expressjs/body-parser/commit/3492672eee593d5c158f239b6e9115498a5dbeac",
+     "https://cna.openjsf.org/security-advisories.html",
+     "https://github.com/expressjs/body-parser/releases/tag/1.20.6",
+     "https://github.com/expressjs/body-parser/releases/tag/v2.3.0"
+    ],
+    "description": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "metrics": {
+       "baseScore": 3.7,
+       "exploitabilityScore": 2.3,
+       "impactScore": 1.5
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "epss": [
+     {
+      "cve": "CVE-2026-12590",
+      "epss": 0.00376,
+      "percentile": 0.33691,
+      "date": "2026-12-01"
+     }
+    ],
+    "cwes": [
+     {
+      "cve": "CVE-2026-12590",
+      "cwe": "CWE-770",
+      "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+      "type": "Secondary"
+     }
+    ],
+    "fix": {
+     "versions": [
+      "1.20.6"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "1.20.6",
+       "date": "2026-07-21",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0.12596
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-12590",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-12590",
+     "namespace": "nvd:cpe",
+     "severity": "Medium",
+     "urls": [
+      "https://cna.openjsf.org/security-advisories.html",
+      "https://github.com/expressjs/body-parser/security/advisories/GHSA-v422-hmwv-36x6"
+     ],
+     "description": "Impact: In body-parser versions prior to 1.20.6 (1.x line) and 2.3.0 (2.x line), when the parser is configured with an invalid limit option value such as an unparseable string or NaN, bytes.parse returns null and the request body size check is silently skipped. Applications that rely on limit as their primary safeguard against oversized request bodies will accept arbitrarily large payloads, leading to excessive memory and CPU usage and denial of service. Patches: This issue is fixed in body-parser 1.20.6 and 2.3.0. After the fix, invalid limit values throw a clear error at parser construction time instead of silently disabling enforcement, while null and undefined continue to fall back to the default limit of 100kb. Workarounds: Validate the limit value before passing it to body-parser. For example, parse the value at startup and reject any configuration where the result is null or a non-finite number.",
+     "cvss": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "metrics": {
+        "baseScore": 5.9,
+        "exploitabilityScore": 2.3,
+        "impactScore": 3.6
+       },
+       "vendorMetadata": {}
+      },
+      {
+       "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+       "type": "Secondary",
+       "version": "3.1",
+       "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "metrics": {
+        "baseScore": 3.7,
+        "exploitabilityScore": 2.3,
+        "impactScore": 1.5
+       },
+       "vendorMetadata": {}
+      }
+     ],
+     "epss": [
+      {
+       "cve": "CVE-2026-12590",
+       "epss": 0.00376,
+       "percentile": 0.33691,
+       "date": "2026-12-01"
+      }
+     ],
+     "cwes": [
+      {
+       "cve": "CVE-2026-12590",
+       "cwe": "CWE-770",
+       "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+       "type": "Secondary"
+      }
+     ]
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "body-parser",
+       "version": "1.20.3"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-v422-hmwv-36x6",
+      "versionConstraint": "<1.20.6 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "1.20.6"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/body-parser@1.20.3?package-id=a7e36568f4f15ed6",
+    "name": "body-parser",
+    "version": "1.20.3",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "MIT"
+    ],
+    "cpes": [
+     "cpe:2.3:a:openjsf:body-parser:1.20.3:*:*:*:*:node.js:*:*"
+    ],
+    "purl": "pkg:npm/body-parser@1.20.3",
+    "upstreams": []
+   }
+  },
+  {
+   "vulnerability": {
+    "id": "GHSA-mrhx-c7xc-m3w5",
+    "dataSource": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+    "namespace": "github:language:javascript",
+    "severity": "High",
+    "urls": [
+     "https://nvd.nist.gov/vuln/detail/CVE-2023-54404",
+     "https://github.com/colinhacks/zod/issues/1872",
+     "https://github.com/colinhacks/zod/pull/6475",
+     "https://www.vulncheck.com/advisories/zod-uncontrolled-resource-consumption-via-array-validation",
+     "https://github.com/colinhacks/zod/pull/6652",
+     "https://github.com/colinhacks/zod/commit/a0ebf970f2d752e5f58527cd2942ff48be4f46bd"
+    ],
+    "description": "Zod can exhaust memory while validating oversized constrained collections",
+    "cvss": [
+     {
+      "type": "Secondary",
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "metrics": {
+       "baseScore": 7.5,
+       "exploitabilityScore": 3.9,
+       "impactScore": 3.6
+      },
+      "vendorMetadata": {}
+     },
+     {
+      "type": "Secondary",
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "metrics": {
+       "baseScore": 8.2
+      },
+      "vendorMetadata": {}
+     }
+    ],
+    "fix": {
+     "versions": [
+      "4.6.6"
+     ],
+     "state": "fixed",
+     "available": [
+      {
+       "version": "4.6.6",
+       "date": "2026-10-24",
+       "kind": "first-observed"
+      }
+     ]
+    },
+    "advisories": [],
+    "risk": 0
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-54404",
+     "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-54404",
+     "namespace": "nvd:cpe",
+     "severity": "Unknown",
+     "urls": [],
+     "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority. The described memory use only grows in proportion to input already allocated by JSON.parse before Zod runs, is reachable only without an application request-size limit, and reflects expected validator behavior rather than a defect in Zod.",
+     "cvss": []
+    }
+   ],
+   "matchDetails": [
+    {
+     "type": "exact-direct-match",
+     "matcher": "javascript-matcher",
+     "searchedBy": {
+      "language": "javascript",
+      "namespace": "github:language:javascript",
+      "package": {
+       "name": "zod",
+       "version": "3.24.2"
+      }
+     },
+     "found": {
+      "vulnerabilityID": "GHSA-mrhx-c7xc-m3w5",
+      "versionConstraint": "<4.6.6 (semantic)"
+     },
+     "fix": {
+      "suggestedVersion": "4.6.6"
+     }
+    }
+   ],
+   "artifact": {
+    "id": "pkg:npm/zod@3.24.2?package-id=7f23d90d921a8413",
+    "name": "zod",
+    "version": "3.24.2",
+    "type": "npm",
+    "locations": [
+     {
+      "path": "/app-web/package-lock.json",
+      "accessPath": ""
+     }
+    ],
+    "language": "javascript",
+    "licenses": [
+     "MIT"
+    ],
+    "cpes": [
+     "cpe:2.3:a:zod:zod:3.24.2:*:*:*:*:*:*:*"
+    ],
+    "purl": "pkg:npm/zod@3.24.2",
+    "upstreams": []
+   }
+  }
+ ],
+ "source": {
+  "type": "file",
+  "target": "termostato-coral"
+ },
+ "distro": {
+  "name": "",
+  "version": "",
+  "idLike": null
+ },
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1",
+  "configuration": {
+   "output": [
+    "json"
+   ],
+   "file": "",
+   "pretty": false,
+   "distro": "",
+   "add-cpes-if-none": false,
+   "output-template-file": "",
+   "check-for-app-update": false,
+   "only-fixed": false,
+   "only-notfixed": false,
+   "ignore-wontfix": "",
+   "platform": "",
+   "search": {
+    "scope": "squashed",
+    "unindexed-archives": false,
+    "indexed-archives": true
+   },
+   "ignore": [
+    {
+     "vulnerability": "",
+     "include-aliases": false,
+     "reason": "",
+     "namespace": "",
+     "fix-state": "",
+     "package": {
+      "name": "kernel-headers",
+      "version": "",
+      "language": "",
+      "type": "rpm",
+      "location": "",
+      "upstream-name": "kernel"
+     },
+     "vex-status": "",
+     "vex-justification": "",
+     "match-type": "exact-indirect-match"
+    },
+    {
+     "vulnerability": "",
+     "include-aliases": false,
+     "reason": "",
+     "namespace": "",
+     "fix-state": "",
+     "package": {
+      "name": "linux(-.*)?-headers-.*",
+      "version": "",
+      "language": "",
+      "type": "deb",
+      "location": "",
+      "upstream-name": "linux.*"
+     },
+     "vex-status": "",
+     "vex-justification": "",
+     "match-type": "exact-indirect-match"
+    },
+    {
+     "vulnerability": "",
+     "include-aliases": false,
+     "reason": "",
+     "namespace": "",
+     "fix-state": "",
+     "package": {
+      "name": "linux-libc-dev",
+      "version": "",
+      "language": "",
+      "type": "deb",
+      "location": "",
+      "upstream-name": "linux"
+     },
+     "vex-status": "",
+     "vex-justification": "",
+     "match-type": "exact-indirect-match"
+    },
+    {
+     "vulnerability": "",
+     "include-aliases": false,
+     "reason": "",
+     "namespace": "",
+     "fix-state": "",
+     "package": {
+      "name": "linux-kbuild-.*",
+      "version": "",
+      "language": "",
+      "type": "deb",
+      "location": "",
+      "upstream-name": "linux.*"
+     },
+     "vex-status": "",
+     "vex-justification": "",
+     "match-type": "exact-indirect-match"
+    }
+   ],
+   "exclude": [],
+   "externalSources": {
+    "enable": false,
+    "maven": {
+     "searchUpstreamBySha1": true,
+     "baseUrl": "https://search.maven.org/solrsearch/select",
+     "rateLimit": 300000000
+    }
+   },
+   "match": {
+    "java": {
+     "using-cpes": false
+    },
+    "jvm": {
+     "using-cpes": true
+    },
+    "dotnet": {
+     "using-cpes": false
+    },
+    "golang": {
+     "using-cpes": false,
+     "always-use-cpe-for-stdlib": false,
+     "allow-main-module-pseudo-version-comparison": false
+    },
+    "javascript": {
+     "using-cpes": false
+    },
+    "python": {
+     "using-cpes": false
+    },
+    "ruby": {
+     "using-cpes": false
+    },
+    "rust": {
+     "using-cpes": false
+    },
+    "hex": {
+     "using-cpes": false
+    },
+    "stock": {
+     "using-cpes": true
+    },
+    "dpkg": {
+     "using-cpes": false,
+     "missing-epoch-strategy": "zero",
+     "use-cpes-for-eol": false
+    },
+    "rpm": {
+     "using-cpes": false,
+     "missing-epoch-strategy": "auto",
+     "use-cpes-for-eol": false
+    }
+   },
+   "fail-on-severity": "",
+   "registry": {
+    "insecure-skip-tls-verify": false,
+    "insecure-use-http": false,
+    "ca-cert": ""
+   },
+   "show-suppressed": false,
+   "include-matcher-suppressions": false,
+   "by-cve": false,
+   "SortBy": {
+    "sort-by": "risk"
+   },
+   "name": "",
+   "default-image-pull-source": "",
+   "from": null,
+   "vex-documents": [],
+   "vex-add": [],
+   "match-upstream-kernel-headers": false,
+   "fix-channel": {
+    "redhat-eus": {
+     "apply": "auto",
+     "versions": ">= 8.0"
+    },
+    "ubuntu-esm": {
+     "apply": "auto",
+     "versions": ""
+    }
+   },
+   "timestamp": true,
+   "alerts": {
+    "enable-eol-distro-warnings": true
+   },
+   "db": {
+    "cache-dir": "D:/ClaudeBrain/apps/cra-tools/grype-db",
+    "update-url": "https://grype.anchore.io/databases",
+    "ca-cert": "",
+    "auto-update": false,
+    "validate-by-hash-on-start": true,
+    "validate-age": true,
+    "max-allowed-built-age": 432000000000000,
+    "require-update-check": false,
+    "update-available-timeout": 30000000000,
+    "update-download-timeout": 300000000000,
+    "max-update-check-frequency": 7200000000000
+   },
+   "exp": {},
+   "dev": {
+    "db": {
+     "debug": false
+    }
+   }
+  },
+  "db": {
+   "status": {
+    "schemaVersion": "v6.1.10",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-02T00:25:02Z_1796192834.tar.zst?checksum=sha256%3Aa9fa80d51dad02ae5848335942f20fb336eda603972a6af8d81ab5959f96a8db",
+    "built": "2026-12-02T06:27:14Z",
+    "path": "D:\\ClaudeBrain\\apps\\cra-tools\\grype-db\\6\\vulnerability.db",
+    "valid": true
+   },
+   "providers": {
+    "alma": {
+     "captured": "2026-12-02T00:25:06Z",
+     "input": "xxh64:bc01809d635d3fe4"
+    },
+    "alpine": {
+     "captured": "2026-12-02T00:25:02Z",
+     "input": "xxh64:8817a4ef73cf63ee"
+    },
+    "amazon": {
+     "captured": "2026-12-02T00:25:16Z",
+     "input": "xxh64:5191246d3822d6f5"
+    },
+    "arch": {
+     "captured": "2026-12-02T00:25:07Z",
+     "input": "xxh64:95b42a5fe5f7e83d"
+    },
+    "bitnami": {
+     "captured": "2026-12-02T00:25:13Z",
+     "input": "xxh64:a8611800f4a1d873"
+    },
+    "chainguard": {
+     "captured": "2026-12-02T00:25:35Z",
+     "input": "xxh64:95b67b70ed3b2e8f"
+    },
+    "chainguard-libraries": {
+     "captured": "2026-12-02T00:25:24Z",
+     "input": "xxh64:01e7a914cf8c5737"
+    },
+    "debian": {
+     "captured": "2026-12-02T00:25:25Z",
+     "input": "xxh64:29c407e4dcfaf8bb"
+    },
+    "dhi": {
+     "captured": "2026-12-02T00:25:52Z",
+     "input": "xxh64:d0e5359328e1c12e"
+    },
+    "echo": {
+     "captured": "2026-12-02T00:26:14Z",
+     "input": "xxh64:7daa6eca436278ba"
+    },
+    "eol": {
+     "captured": "2026-12-02T00:25:08Z",
+     "input": "xxh64:e0f1ca51dd4d86d8"
+    },
+    "epss": {
+     "captured": "2026-12-02T00:25:10Z",
+     "input": "xxh64:e635cdefa7b37a57"
+    },
+    "fedora": {
+     "captured": "2026-12-02T00:25:12Z",
+     "input": "xxh64:06846ccd6b86f5ab"
+    },
+    "github": {
+     "captured": "2026-12-02T00:25:24Z",
+     "input": "xxh64:f6e1df56abc12af4"
+    },
+    "govulndb": {
+     "captured": "2026-12-02T00:25:06Z",
+     "input": "xxh64:47bdd0559dfcc6a2"
+    },
+    "hummingbird": {
+     "captured": "2026-12-02T00:27:14Z",
+     "input": "xxh64:25a0cde9d854982e"
+    },
+    "kev": {
+     "captured": "2026-12-02T00:25:06Z",
+     "input": "xxh64:079f5c756e945a27"
+    },
+    "mariner": {
+     "captured": "2026-12-02T00:25:52Z",
+     "input": "xxh64:5e49252cb8baabe5"
+    },
+    "minimos": {
+     "captured": "2026-12-02T00:25:30Z",
+     "input": "xxh64:3012cdec256a2bc2"
+    },
+    "nvd": {
+     "captured": "2026-12-02T00:26:14Z",
+     "input": "xxh64:1a3dd3130096ce4f"
+    },
+    "oracle": {
+     "captured": "2026-12-02T00:25:14Z",
+     "input": "xxh64:8701a14a8b592236"
+    },
+    "photon": {
+     "captured": "2026-12-02T00:25:07Z",
+     "input": "xxh64:ed8bbc00f433c892"
+    },
+    "rhel": {
+     "captured": "2026-12-02T00:26:31Z",
+     "input": "xxh64:6d8011e4571436fe"
+    },
+    "secureos": {
+     "captured": "2026-12-02T00:25:25Z",
+     "input": "xxh64:67d43599770dc4f8"
+    },
+    "sles": {
+     "captured": "2026-12-02T00:26:43Z",
+     "input": "xxh64:aa9d673c917b347b"
+    },
+    "ubuntu": {
+     "captured": "2026-12-02T01:17:02Z",
+     "input": "xxh64:713263092212320a"
+    },
+    "wolfi": {
+     "captured": "2026-12-02T00:25:12Z",
+     "input": "xxh64:ae6dd4b08fc9adaf"
+    }
+   }
+  },
+  "timestamp": "2026-12-02T14:54:11.4607852-04:00"
+ }
+}

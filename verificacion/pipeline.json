@@ -1,0 +1,182 @@
+{
+ "fecha": "2026-12-02T18:54:33Z",
+ "herramientas": {
+  "syft": "1.57.2",
+  "grype": "0.122.1",
+  "cosign": "v3.1.6"
+ },
+ "producto": "Termostato Coral (demo)",
+ "releases": [
+  {
+   "version": "1.0.0",
+   "fecha": "2026-10-05T10:00:00Z",
+   "nota": "versión base",
+   "componentes": 113,
+   "ecosistemas": [
+    "npm",
+    "pypi"
+   ],
+   "pyyaml": [
+    "6.0.2"
+   ],
+   "firmas_verificadas": {
+    "sbom.cdx.json": true,
+    "sbom.spdx.json": true
+   },
+   "sbom_alterado_verifica": false,
+   "vex": {
+    "under_investigation": 9
+   },
+   "escaneo": {
+    "total": 9,
+    "por_gravedad": {
+     "High": 3,
+     "Medium": 4,
+     "Low": 2
+    },
+    "db": {
+     "built": "2026-12-02T06:27:14Z",
+     "schemaVersion": "v6.1.10"
+    }
+   }
+  },
+  {
+   "version": "1.1.0",
+   "fecha": "2026-11-10T10:00:00Z",
+   "nota": "vulnerabilidad sembrada: PyYAML fijado por error a 5.3.1",
+   "componentes": 113,
+   "ecosistemas": [
+    "npm",
+    "pypi"
+   ],
+   "pyyaml": [
+    "5.3.1"
+   ],
+   "firmas_verificadas": {
+    "sbom.cdx.json": true,
+    "sbom.spdx.json": true
+   },
+   "sbom_alterado_verifica": false,
+   "vex": {
+    "affected": 1,
+    "under_investigation": 9
+   },
+   "escaneo": {
+    "total": 10,
+    "por_gravedad": {
+     "Critical": 1,
+     "High": 3,
+     "Medium": 4,
+     "Low": 2
+    },
+    "db": {
+     "built": "2026-12-02T06:27:14Z",
+     "schemaVersion": "v6.1.10"
+    }
+   }
+  },
+  {
+   "version": "1.2.0",
+   "fecha": "2026-11-20T10:00:00Z",
+   "nota": "corrección: PyYAML vuelve a 6.0.2",
+   "componentes": 113,
+   "ecosistemas": [
+    "npm",
+    "pypi"
+   ],
+   "pyyaml": [
+    "6.0.2"
+   ],
+   "firmas_verificadas": {
+    "sbom.cdx.json": true,
+    "sbom.spdx.json": true
+   },
+   "sbom_alterado_verifica": false,
+   "vex": {
+    "fixed": 1,
+    "under_investigation": 9
+   },
+   "escaneo": {
+    "total": 9,
+    "por_gravedad": {
+     "High": 3,
+     "Medium": 4,
+     "Low": 2
+    },
+    "db": {
+     "built": "2026-12-02T06:27:14Z",
+     "schemaVersion": "v6.1.10"
+    }
+   }
+  }
+ ],
+ "sembrada": {
+  "principal": {
+   "id": "GHSA-8q59-q68h-6hv4",
+   "alias": [
+    "CVE-2020-14343"
+   ],
+   "gravedad": "Critical",
+   "paquete": "pyyaml",
+   "version": "5.3.1",
+   "corregida_en": [
+    "5.4"
+   ],
+   "afecta_a": [
+    "1.1.0"
+   ],
+   "estado": "corregida",
+   "corregida_en_producto": "1.2.0"
+  },
+  "todas": [
+   "GHSA-8q59-q68h-6hv4"
+  ]
+ },
+ "kev": {
+  "consultado": true,
+  "version_catalogo": "2026.11.30",
+  "fecha_catalogo": "2026-11-30T19:44:39.2733Z",
+  "total_catalogo": 1810,
+  "cves_consultados": [
+   "CVE-2020-14343"
+  ],
+  "en_kev": []
+ },
+ "simulacro": {
+  "plazos": {
+   "tipo": "vulnerabilidad",
+   "conocimiento": "2026-11-12T09:00Z",
+   "alerta_temprana": "2026-11-13T09:00Z",
+   "notificacion": "2026-11-15T09:00Z",
+   "informe_final": "2026-12-04T10:00Z",
+   "base_final": "correccion+14d",
+   "avisos": []
+  },
+  "archivos": [
+   "kit-salida/reporte-simulacro/ALERTA-TEMPRANA-24H.md",
+   "kit-salida/reporte-simulacro/NOTIFICACION-72H.md",
+   "kit-salida/reporte-simulacro/INFORME-FINAL.md"
+  ],
+  "sin_rellenar": []
+ },
+ "securitytxt": {
+  "demo": {
+   "valido": true,
+   "errores": []
+  },
+  "sitio": {
+   "valido": true,
+   "errores": []
+  }
+ },
+ "registro": {
+  "filas": 10,
+  "abiertas": 9,
+  "corregidas": 1
+ },
+ "checklist": {
+  "hecho": 7,
+  "pendiente": 0,
+  "fuera": 4
+ }
+}

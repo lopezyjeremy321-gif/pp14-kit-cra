@@ -1,0 +1,17 @@
+{
+  "name": "termostato-coral-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Termostato Coral (demo): panel web ficticio para un termostato conectado. Producto de ejemplo del kit CRA.",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "helmet": "8.1.0",
+    "mqtt": "5.10.4",
+    "zod": "3.24.2"
+  }
+}

@@ -1,0 +1,3 @@
+# Archivos firmados: deben conservarse byte a byte (sin conversión de fin de línea)
+releases/** -text
+site/releases/** -text

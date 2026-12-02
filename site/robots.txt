@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pp14-kit-cra.vercel.app/sitemap.xml

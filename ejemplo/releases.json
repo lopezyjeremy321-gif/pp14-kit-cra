@@ -1,0 +1,18 @@
+{
+  "producto": "Termostato Coral (demo)",
+  "fabricante": "Coral Hogar Conectado S.L. (demo, ficticio)",
+  "contacto": "mailto:security@coral.test",
+  "web": "https://coral.test",
+  "estados": "ES, PT, IE (demo)",
+  "nota": "Fechas y empresa ficticias. Solo cambian las dependencias del firmware entre versiones; la v1.1.0 siembra a propósito PyYAML 5.3.1, con vulnerabilidades públicas conocidas.",
+  "releases": [
+    {"version": "1.0.0", "fecha": "2026-10-05T10:00:00Z", "firmware_requirements": ["paho-mqtt==2.1.0", "PyYAML==6.0.2"], "nota": "versión base"},
+    {"version": "1.1.0", "fecha": "2026-11-10T10:00:00Z", "firmware_requirements": ["paho-mqtt==2.1.0", "PyYAML==5.3.1"], "nota": "vulnerabilidad sembrada: PyYAML fijado por error a 5.3.1"},
+    {"version": "1.2.0", "fecha": "2026-11-20T10:00:00Z", "firmware_requirements": ["paho-mqtt==2.1.0", "PyYAML==6.0.2"], "nota": "corrección: PyYAML vuelve a 6.0.2"}
+  ],
+  "simulacro": {
+    "descripcion": "Simulacro: supongamos que un cliente aporta pruebas fiables de explotación de la vulnerabilidad sembrada en la v1.1.0. En la realidad, si no hay pruebas de explotación activa, el art. 14 no obliga a notificar.",
+    "conocimiento": "2026-11-12T09:00:00Z",
+    "correccion": "2026-11-20T10:00:00Z"
+  }
+}
