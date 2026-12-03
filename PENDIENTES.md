@@ -1,6 +1,6 @@
 # PENDIENTES · PP14 (necesitan a Jeremy)
 
-- [ ] Mover `docs/ci/release-cra.yml` a `.github/workflows/` con un token que tenga permiso `workflow`, crear un tag `v1.2.0` y comprobar la firma sin claves en un release real.
+- [x] Mover `docs/ci/release-cra.yml` a `.github/workflows/` con un token que tenga permiso `workflow`, crear un tag `v1.2.0` y comprobar la firma sin claves en un release real. — **Hecho 2026-12-03**: workflow activo y tag `v1.2.0` publicado (resultado del release en el README de GitHub Releases).
 - [ ] Marcar el repo como *template repository* en GitHub (Settings → Template repository).
 - [ ] Abrir EUR-Lex a mano y comprobar la numeración del anexo I parte II y el art. 64 (multas) antes de citarlos en ventas.
 - [ ] Grabar el video de 60–90 s (guion: libro de versiones → v1.1.0 en rojo → reloj de reporte → borradores).
