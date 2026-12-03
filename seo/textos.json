@@ -1,0 +1,22 @@
+{
+  "/cra-kit/": {
+    "title": "CRA readiness kit: SBOM, CVD policy and ENISA reporting",
+    "description": "Open-source Cyber Resilience Act kit for small manufacturers: signed SBOMs in CI, vulnerability scans, VEX, security.txt and 24/72-hour report drafts."
+  },
+  "/": {
+    "title": "CRA readiness kit: SBOM, CVD policy and ENISA reporting",
+    "description": "Open-source Cyber Resilience Act kit for small manufacturers: signed SBOMs in CI, vulnerability scans, VEX, security.txt and 24/72-hour report drafts."
+  },
+  "/es/kit-cra/": {
+    "title": "Kit CRA para fabricantes: SBOM, política CVD y reporte ENISA",
+    "description": "Kit abierto del Reglamento de Ciberresiliencia para fabricantes: SBOM firmados en CI, escaneo de vulnerabilidades, VEX, security.txt y reporte 24/72 h."
+  },
+  "/es/": {
+    "title": "Kit CRA para fabricantes: SBOM, política CVD y reporte ENISA",
+    "description": "Kit abierto del Reglamento de Ciberresiliencia para fabricantes: SBOM firmados en CI, escaneo de vulnerabilidades, VEX, security.txt y reporte 24/72 h."
+  },
+  "/politica-cvd/": {
+    "title": "Coordinated vulnerability disclosure policy · CRA kit",
+    "description": "How to report a security issue in the pp14-kit-cra site or repository: contact, security.txt, response times and how public advisories are coordinated."
+  }
+}
