@@ -40,8 +40,8 @@ FUENTES = [
 T = {
     "en": {"path": "/cra-kit/", "other": "/es/kit-cra/", "ol": "Español", "title": "CRA kit for small manufacturers · SBOM, security.txt, CVD and ENISA reporting runbook",
            "desc": "Open-source Cyber Resilience Act preparation kit: signed SBOMs in CI, vulnerability scanning, VEX, a coordinated disclosure policy, security.txt and a 24/72-hour reporting runbook, tested on a demo product.",
-           "skip": "Skip to content", "tag": "PP14 · open-source kit", "reg": "Regulation (EU) 2024/2847 · reporting since 11 Sep 2026",
-           "h1": "A Cyber Resilience Act kit you can run on your next release",
+           "skip": "Skip to content", "tag": "Open-source CRA kit", "reg": "Regulation (EU) 2024/2847: vulnerability reporting applies since 11 Sep 2026.",
+           "h1": "Cyber Resilience Act (CRA) kit for small manufacturers, ready for your next release",
            "hero": "Three releases of a fictional smart thermostat went through the kit. Every release got a CycloneDX and an SPDX SBOM, a vulnerability scan and a cosign signature that verifies. The dependency I broke on purpose in v1.1.0 was caught, and the 24 h, 72 h and final report drafts came out with their deadlines.",
            "led_h": "Release ledger (real run)", "comp": "components", "firm": "SBOMs signed and verified", "alt": "tampered SBOM rejected", "seed": "seeded", "hall": "findings",
            "drill_h": "Reporting drill on v1.1.0", "drill": ["became aware", "early warning", "notification", "fix released", "final report"],
@@ -71,8 +71,8 @@ T = {
            "neg": "Want it set up in your CI with a drill? See the implementation service.", "neg_l": "CRA readiness service"},
     "es": {"path": "/es/kit-cra/", "other": "/cra-kit/", "ol": "English", "title": "Kit CRA para pequeños fabricantes · SBOM, security.txt, CVD y runbook de reporte a ENISA",
            "desc": "Kit abierto de preparación para el Reglamento de Ciberresiliencia: SBOM firmados en CI, escaneo de vulnerabilidades, VEX, política de divulgación coordinada, security.txt y runbook de reporte en 24/72 horas, probado en un producto de demostración.",
-           "skip": "Saltar al contenido", "tag": "PP14 · kit abierto", "reg": "Reglamento (UE) 2024/2847 · reporte desde el 11 sep 2026",
-           "h1": "Un kit del Reglamento de Ciberresiliencia que puede correr en su próxima versión",
+           "skip": "Saltar al contenido", "tag": "Kit CRA abierto", "reg": "Reglamento (UE) 2024/2847: el reporte de vulnerabilidades se aplica desde el 11 sep 2026.",
+           "h1": "Kit del Reglamento de Ciberresiliencia (CRA) para fabricantes pequeños, listo para su próxima versión",
            "hero": "Pasé tres versiones de un termostato inteligente ficticio por el kit. Cada versión tuvo su SBOM CycloneDX y SPDX, su escaneo de vulnerabilidades y una firma cosign que verifica. La dependencia que rompí a propósito en la v1.1.0 se detectó, y salieron los borradores de 24 h, 72 h e informe final con sus plazos.",
            "led_h": "Libro de versiones (ejecución real)", "comp": "componentes", "firm": "SBOM firmados y verificados", "alt": "SBOM alterado rechazado", "seed": "sembrada", "hall": "hallazgos",
            "drill_h": "Simulacro de reporte sobre la v1.1.0", "drill": ["conocimiento", "alerta temprana", "notificación", "corrección publicada", "informe final"],
@@ -139,7 +139,7 @@ def libro(lang: str, t: dict) -> str:
 
 def tabla_mapa(lang, t):
     filas = "".join(f'<tr><td><code>{E(c["ref"])}</code></td><td>{E(c[lang])}</td><td>{E(c["evidencia"] or "—")}</td><td><span class="est est-{c["estado"]}">{t["est"][c["estado"]]}</span></td></tr>' for c in CHK)
-    return f'<div class="tabla"><table><caption class="sr">{t["map_h"]}</caption><thead><tr>{"".join(f"<th scope=col>{h}</th>" for h in t["th"])}</tr></thead><tbody>{filas}</tbody></table></div>'
+    return f'<div class="tabla" tabindex="0" role="region" aria-label="{"Tabla" if lang == "es" else "Table"}: {t["map_h"]}"><table><caption class="sr">{t["map_h"]}</caption><thead><tr>{"".join(f"<th scope=col>{h}</th>" for h in t["th"])}</tr></thead><tbody>{filas}</tbody></table></div>'
 
 
 def resultados(lang):
@@ -195,7 +195,7 @@ def page(lang: str) -> str:
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t['skip']}</a>
 <header class="hallmark"><div class="bar"><span class="tag">{t['tag']}</span><a href="{t['other']}" hreflang="{otro}" lang="{otro}">{t['ol']}</a></div>
-<div class="hero"><p class="registro">{t['reg']}</p><h1>{E(t['h1'])}</h1><p class="sub">{E(t['hero'])}</p>
+<div class="hero"><h1>{E(t['h1'])}</h1><p class="sub">{E(t['hero'])}</p><p class="registro">{t['reg']}</p>
 <p class="acciones"><a class="cta" href="{REPO}">{t['cta']}</a><a class="cta sec" href="{NEG}{'/es/cra/' if lang == 'es' else '/cra-readiness/'}">{t['cta2']}</a></p>{libro(lang, t)}</div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-dates"><h2 id="h-dates">{t['dates_h']}</h2><ol class="fechas">{''.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in t['dates'])}</ol><p class="lead">{E(t['dates_n'])}</p></section>
@@ -226,7 +226,7 @@ def md(texto: str) -> str:
             out.append(f"<h2>{linea(b[3:])}</h2>")
         elif ls[0].startswith("|"):
             celdas = [[c.strip() for c in l.strip("|").split("|")] for l in ls if not re.match(r"^\|[-| ]+\|$", l)]
-            out.append('<div class="tabla"><table><thead><tr>' + "".join(f"<th scope=col>{linea(c)}</th>" for c in celdas[0]) + "</tr></thead><tbody>"
+            out.append('<div class="tabla" tabindex="0" role="region" aria-label="Table"><table><thead><tr>' + "".join(f"<th scope=col>{linea(c)}</th>" for c in celdas[0]) + "</tr></thead><tbody>"
                        + "".join("<tr>" + "".join(f"<td>{linea(c)}</td>" for c in f) + "</tr>" for f in celdas[1:]) + "</tbody></table></div>")
         elif all(l.startswith(("- ", "  ")) for l in ls):
             items, cur = [], ""

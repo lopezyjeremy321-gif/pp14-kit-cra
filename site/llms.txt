@@ -1,11 +1,11 @@
-# CRA readiness kit: SBOM, CVD policy and ENISA reporting
+# CRA kit for small manufacturers
 
-> Open-source Cyber Resilience Act kit for small manufacturers: signed SBOMs in CI, vulnerability scans, VEX, security.txt and 24/72-hour report drafts.
+> Open-source Cyber Resilience Act kit: signed SBOMs in CI, vulnerability scans, VEX, security.txt and 24/72-hour report drafts. Get the kit on GitHub.
 
 ## Pages
-- [CRA readiness kit: SBOM, CVD policy and ENISA reporting](https://pp14-kit-cra.vercel.app/cra-kit/): Open-source Cyber Resilience Act kit for small manufacturers: signed SBOMs in CI, vulnerability scans, VEX, security.txt and 24/72-hour report drafts.
-- [Kit CRA para fabricantes: SBOM, política CVD y reporte ENISA](https://pp14-kit-cra.vercel.app/es/kit-cra/): Kit abierto del Reglamento de Ciberresiliencia para fabricantes: SBOM firmados en CI, escaneo de vulnerabilidades, VEX, security.txt y reporte 24/72 h.
-- [Coordinated vulnerability disclosure policy · CRA kit](https://pp14-kit-cra.vercel.app/politica-cvd/): How to report a security issue in the pp14-kit-cra site or repository: contact, security.txt, response times and how public advisories are coordinated.
+- [CRA kit for small manufacturers | Jeiperd](https://pp14-kit-cra.vercel.app/cra-kit/): Open-source Cyber Resilience Act kit: signed SBOMs in CI, vulnerability scans, VEX, security.txt and 24/72-hour report drafts. Get the kit on GitHub.
+- [Kit CRA para fabricantes pequeños | Jeiperd](https://pp14-kit-cra.vercel.app/es/kit-cra/): Kit abierto del Reglamento de Ciberresiliencia: SBOM firmados en CI, escaneo, VEX, security.txt y borradores de reporte 24/72 h. Descárguelo en GitHub.
+- [Vulnerability disclosure policy, CRA kit | Jeiperd](https://pp14-kit-cra.vercel.app/politica-cvd/): How to report a security issue in the pp14-kit-cra site or repository: contact, security.txt, response times and how public advisories are coordinated.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

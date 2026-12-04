@@ -26,8 +26,8 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-PARES = {"texto": ("#141a24", "#f7f5f2"), "apagado": ("#4a5160", "#ffffff"), "apagado papel": ("#4a5160", "#f7f5f2"), "apagado tabla": ("#4a5160", "#ece8e2"),
-         "enlace": ("#0b5f73", "#f7f5f2"), "enlace tarjeta": ("#0b5f73", "#ffffff"), "acento": ("#a8371b", "#ffffff"), "ok": ("#1d6b3a", "#ffffff"),
+PARES = {"texto": ("#141a24", "#f4f5f7"), "apagado": ("#4a5160", "#ffffff"), "apagado papel": ("#4a5160", "#f4f5f7"), "apagado tabla": ("#4a5160", "#ece8e2"),
+         "enlace": ("#0b5f73", "#f4f5f7"), "enlace tarjeta": ("#0b5f73", "#ffffff"), "acento": ("#a8371b", "#ffffff"), "ok": ("#1d6b3a", "#ffffff"),
          "héroe": ("#f2efe9", "#101826"), "héroe apagado": ("#c6cbd6", "#101826"), "registro": ("#ff8f73", "#101826"), "celda": ("#f2efe9", "#182234"),
          "celda apagado": ("#c6cbd6", "#182234"), "celda coral": ("#ff8f73", "#182234"), "crítica": ("#ff9d94", "#182234"), "alta": ("#ffc278", "#182234"),
          "media": ("#f0d98a", "#182234"), "baja": ("#a6dccf", "#182234"), "botón": ("#101826", "#ff8f73"),
