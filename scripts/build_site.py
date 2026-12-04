@@ -265,7 +265,10 @@ def main():
     shutil.copytree(ROOT / "releases", SITE / "releases", ignore=shutil.ignore_patterns("vulnerabilidades.grype.json"))
     shutil.copytree(ROOT / "kit-salida", SITE / "kit-salida")
     for f in ("RUNBOOK-REPORTE.md", "RUNBOOK-REPORTING.en.md", "ci/release-cra.yml"):
-        shutil.copy(ROOT / "docs" / f, SITE / "docs" / f)
+        src = ROOT / "docs" / f
+        if not src.exists() and f == "ci/release-cra.yml":  # el workflow se movió a .github/workflows (commit 0ab1f7f)
+            src = ROOT / ".github" / "workflows" / "release-cra.yml"
+        shutil.copy(src, SITE / "docs" / f)
     for lang, rutas in (("en", ("", "cra-kit")), ("es", ("es", "es/kit-cra"))):
         for r in rutas:
             (SITE / r).mkdir(parents=True, exist_ok=True)
