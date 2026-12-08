@@ -1,0 +1,14 @@
+{
+  "centro": "https://n17-servicio-kit-cra.vercel.app",
+  "servicios": {
+    "kit-cra": {
+      "repos": ["pp14-kit-cra"],
+      "es": "/",
+      "en": "/",
+      "texto": {
+        "es": "Kit de preparación CRA para software y dispositivos IoT, con SBOM firmado y runbook de reporte 24/72 h, precio a confirmar",
+        "en": "CRA readiness kit for software and IoT makers, with signed SBOMs and a 24/72-hour reporting runbook, price to confirm"
+      }
+    }
+  }
+}
