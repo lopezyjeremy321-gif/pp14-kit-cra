@@ -40,5 +40,11 @@
     }
   ],
   "cleanUrls": false,
-  "redirects": []
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/cra-kit/",
+      "statusCode": 301
+    }
+  ]
 }

@@ -462,7 +462,7 @@ def _vercel_agentes(site: Path) -> bool:
     for r in cfg.get("redirects", []):
         if not simple.match(r["source"]) or "(" in r["source"]:
             return False
-        rutas.append({"src": r["source"] + "/?", "status": 308 if r.get("permanent", True) else 307, "headers": {"Location": r["destination"]}})
+        rutas.append({"src": r["source"] + "/?", "status": r.get("statusCode") or (308 if r.get("permanent", True) else 307), "headers": {"Location": r["destination"]}})
     for has in MD_HAS:
         rutas.append({"src": "/(.*/)?", "has": has, "dest": "/$1index.md",
                       "headers": {"Content-Type": "text/markdown; charset=utf-8", "Vary": "Accept", "X-Robots-Tag": "noindex"}})

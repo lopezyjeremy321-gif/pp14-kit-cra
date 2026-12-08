@@ -27,6 +27,13 @@
       "continue": true
     },
     {
+      "src": "/?",
+      "status": 301,
+      "headers": {
+        "Location": "/cra-kit/"
+      }
+    },
+    {
       "src": "/(.*/)?",
       "has": [
         {
